@@ -64,4 +64,12 @@ public class ProdutoController {
                                         @Valid @RequestBody ProdutoRequestDTO request) {
         return service.atualizar(id, request);
     }
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Exclui um produto")
+    @ApiResponse(responseCode = "204", description = "Produto excluído")
+    @ApiResponse(responseCode = "404", description = "Produto não encontrado")
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+        service.deletar(id);
+        return ResponseEntity.noContent().build();
+    }
 }

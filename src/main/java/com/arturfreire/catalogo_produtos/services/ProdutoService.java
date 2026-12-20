@@ -67,4 +67,11 @@ public class ProdutoService {
         mapper.atualizar(request, produto);
         return mapper.toResponse(produto);
     }
+    @Transactional
+    public void deletar(Long id) {
+        if (!repository.existsById(id)) {
+            throw new ProdutoNaoEncontradoException(id);
+        }
+        repository.deleteById(id);
+    }
 }
