@@ -26,4 +26,12 @@ public class ProdutoController implements ProdutoControllerDocs {
                 .path("/{id}").buildAndExpand(criado.id()).toUri();
         return ResponseEntity.created(location).body(criado);
     }
+    @GetMapping("/{id}")
+    @Operation(summary = "Busca um produto pelo id")
+    @ApiResponse(responseCode = "200", description = "Produto encontrado")
+    @ApiResponse(responseCode = "400", description = "Id inválido")
+    @ApiResponse(responseCode = "404", description = "Produto não encontrado")
+    public ProdutoResponseDTO buscar(@PathVariable Long id) {
+        return service.buscarPorId(id);
+    }
 }

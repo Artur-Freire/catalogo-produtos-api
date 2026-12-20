@@ -8,6 +8,7 @@ import com.arturfreire.catalogo_produtos.repository.ProdutoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.arturfreire.catalogo_produtos.exception.ProdutoNaoEncontradoException;
 
 @Service
 @RequiredArgsConstructor
@@ -21,5 +22,13 @@ public class ProdutoService {
     public ProdutoResponseDTO criar(ProdutoRequestDTO request) {
         Produto produto = mapper.toEntity(request);
         return mapper.toResponse(repository.save(produto));
+    }
+    public ProdutoResponseDTO buscarPorId(Long id) {
+        return mapper.toResponse(buscarEntidade(id));
+    }
+
+    private Produto buscarEntidade(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ProdutoNaoEncontradoException(id));
     }
 }
