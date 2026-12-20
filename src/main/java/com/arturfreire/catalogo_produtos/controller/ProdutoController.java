@@ -38,7 +38,10 @@ public class ProdutoController {
         return ResponseEntity.created(location).body(criado);
     }
     @GetMapping("/{id}")
-    @Operation(summary = "Busca um produto pelo id")
+    @Operation(
+            summary = "Lista produtos com filtro por categoria, paginação e ordenação",
+            description = "Parâmetros: page (começa em 0), size (máx. 50) e sort, que aceita apenas "
+                    + "'nome' ou 'preco'. Exemplos: sort=nome,asc | sort=preco,desc")
     @ApiResponse(responseCode = "200", description = "Produto encontrado")
     @ApiResponse(responseCode = "400", description = "Id inválido")
     @ApiResponse(responseCode = "404", description = "Produto não encontrado")
