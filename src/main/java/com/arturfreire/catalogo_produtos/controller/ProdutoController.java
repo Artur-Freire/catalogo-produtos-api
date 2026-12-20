@@ -55,4 +55,13 @@ public class ProdutoController {
             @ParameterObject @PageableDefault(size = 10, sort = "nome") Pageable pageable) {
         return service.listar(categoria, pageable);
     }
+    @PutMapping("/{id}")
+    @Operation(summary = "Atualiza um produto")
+    @ApiResponse(responseCode = "200", description = "Produto atualizado")
+    @ApiResponse(responseCode = "400", description = "Dados inválidos")
+    @ApiResponse(responseCode = "404", description = "Produto não encontrado")
+    public ProdutoResponseDTO atualizar(@PathVariable Long id,
+                                        @Valid @RequestBody ProdutoRequestDTO request) {
+        return service.atualizar(id, request);
+    }
 }

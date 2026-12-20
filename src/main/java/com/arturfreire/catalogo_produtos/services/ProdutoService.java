@@ -61,4 +61,10 @@ public class ProdutoService {
         Sort sort = pageable.getSort().and(Sort.by("id"));
         return PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), sort);
     }
+    @Transactional
+    public ProdutoResponseDTO atualizar(Long id, ProdutoRequestDTO request) {
+        Produto produto = buscarEntidade(id);
+        mapper.atualizar(request, produto);
+        return mapper.toResponse(produto);
+    }
 }
