@@ -13,6 +13,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import io.swagger.v3.oas.annotations.Parameter;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 @RestController
 @RequestMapping("/produtos")
@@ -39,5 +44,15 @@ public class ProdutoController {
     @ApiResponse(responseCode = "404", description = "Produto não encontrado")
     public ProdutoResponseDTO buscar(@PathVariable Long id) {
         return service.buscarPorId(id);
+    }
+    @GetMapping
+    @Operation(summary = "Lista produtos com filtro por categoria, paginação e ordenação (nome ou preco)")
+    @ApiResponse(responseCode = "200", description = "Página de produtos")
+    @ApiResponse(responseCode = "400", description = "Parâmetro de ordenação inválido")
+    public Page<ProdutoResponseDTO> listar(
+            @Parameter(description = "Filtra pela categoria, sem diferenciar maiúsculas de minúsculas")
+            @RequestParam(required = false) String categoria,
+            @ParameterObject @PageableDefault(size = 10, sort = "nome") Pageable pageable) {
+        return service.listar(categoria, pageable);
     }
 }
