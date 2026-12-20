@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/catalogo_produtos
+    username: banco_de_dados
+    password: senha
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
