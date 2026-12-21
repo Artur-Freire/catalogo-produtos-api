@@ -14,7 +14,7 @@ import java.net.URI;
 @RestController
 @RequestMapping("/produtos")
 @RequiredArgsConstructor
-public class ProdutoController implements ProdutoControllerDocs {
+public class ProdutoController implements CatalogoProdutosApi {
 
     private final ProdutoService service;
 

@@ -8,7 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 
 @Tag(name = "Produtos", description = "Cadastro, consulta, atualização e exclusão de produtos")
-public interface ProdutoControllerDocs {
+public interface CatalogoProdutosApi {
 
     @Operation(summary = "Cadastra um produto")
     @ApiResponse(responseCode = "201", description = "Produto criado")
