@@ -8,11 +8,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import lombok.extern.slf4j.Slf4j;
 
 import java.net.URI;
 
-@Slf4j
 @RestController
 @RequestMapping("/produtos")
 @RequiredArgsConstructor
@@ -23,27 +21,14 @@ public class ProdutoController implements CatalogoProdutosApi {
     @PostMapping
     @Override
     public ResponseEntity<ProdutoResponseDTO> criar(@Valid @RequestBody ProdutoRequestDTO request) {
-        log.info("Recebida solicitação de criação de produto");
-
         ProdutoResponseDTO criado = service.criar(request);
-
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(criado.id()).toUri();
-
-        log.info("Produto criado com sucesso. ID: {}", criado.id());
-
         return ResponseEntity.created(location).body(criado);
     }
 
-    @GetMapping("/{id}")
     @Override
-    public ProdutoResponseDTO buscar(@PathVariable Long id) {
-        log.info("Recebida solicitação de busca do produto com ID: {}", id);
-
-        ProdutoResponseDTO produto = service.buscarPorId(id);
-
-        log.info("Produto encontrado com sucesso. ID: {}", produto.id());
-
-        return produto;
+    public ProdutoResponseDTO buscar(Long id) {
+        return null;
     }
 }
