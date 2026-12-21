@@ -9,15 +9,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.arturfreire.catalogo_produtos.exception.ProdutoNaoEncontradoException;
-<<<<<<< HEAD
-=======
 import com.arturfreire.catalogo_produtos.exception.ParametroInvalidoException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import java.util.Set;
->>>>>>> origin/main
 
 @Service
 @RequiredArgsConstructor
@@ -40,8 +37,6 @@ public class ProdutoService {
         return repository.findById(id)
                 .orElseThrow(() -> new ProdutoNaoEncontradoException(id));
     }
-<<<<<<< HEAD
-=======
     private static final Set<String> CAMPOS_ORDENAVEIS = Set.of("nome", "preco");
 
     public Page<ProdutoResponseDTO> listar(String categoria, Pageable pageable) {
@@ -61,7 +56,6 @@ public class ProdutoService {
         });
     }
 
-    // Desempate por id: sem ele, itens com mesmo nome/preço podem repetir ou sumir entre páginas
     private Pageable comDesempate(Pageable pageable) {
         Sort sort = pageable.getSort().and(Sort.by("id"));
         return PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), sort);
