@@ -3,56 +3,71 @@ package com.arturfreire.catalogo_produtos.controller;
 import com.arturfreire.catalogo_produtos.dto.ProdutoRequestDTO;
 import com.arturfreire.catalogo_produtos.dto.ProdutoResponseDTO;
 import com.arturfreire.catalogo_produtos.services.ProdutoService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import io.swagger.v3.oas.annotations.Parameter;
-import org.springdoc.core.annotations.ParameterObject;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 
+@Slf4j
 @RestController
 @RequestMapping("/produtos")
 @RequiredArgsConstructor
-@Tag(name = "Produtos", description = "Cadastro, consulta, atualização e exclusão de produtos")
-public class ProdutoController {
+public class ProdutoController implements CatalogoProdutosApi {
 
     private final ProdutoService service;
 
     @PostMapping
-    @Operation(summary = "Cadastra um produto")
-    @ApiResponse(responseCode = "201", description = "Produto criado")
-    @ApiResponse(responseCode = "400", description = "Dados inválidos")
-    public ResponseEntity<ProdutoResponseDTO> criar(@Valid @RequestBody ProdutoRequestDTO request) {
+    @Override
+    public ResponseEntity<ProdutoResponseDTO> criar(
+            @Valid @RequestBody ProdutoRequestDTO request) {
+
+        log.info("Recebida solicitação de criação de produto");
+
         ProdutoResponseDTO criado = service.criar(request);
+
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}").buildAndExpand(criado.id()).toUri();
+                .path("/{id}")
+                .buildAndExpand(criado.id())
+                .toUri();
+
+        log.info("Produto criado com sucesso. ID: {}", criado.id());
+
         return ResponseEntity.created(location).body(criado);
     }
+
     @GetMapping("/{id}")
-    @Operation(summary = "Busca um produto pelo id")
-    @ApiResponse(responseCode = "200", description = "Produto encontrado")
-    @ApiResponse(responseCode = "400", description = "Id inválido")
-    @ApiResponse(responseCode = "404", description = "Produto não encontrado")
+    @Override
     public ProdutoResponseDTO buscar(@PathVariable Long id) {
-        return service.buscarPorId(id);
+
+        log.info("Recebida solicitação de busca do produto com ID: {}", id);
+
+        ProdutoResponseDTO produto = service.buscarPorId(id);
+
+        log.info("Produto encontrado com sucesso. ID: {}", produto.id());
+
+        return produto;
     }
+
     @GetMapping
-    @Operation(summary = "Lista produtos com filtro por categoria, paginação e ordenação (nome ou preco)")
-    @ApiResponse(responseCode = "200", description = "Página de produtos")
-    @ApiResponse(responseCode = "400", description = "Parâmetro de ordenação inválido")
+    @Override
     public Page<ProdutoResponseDTO> listar(
-            @Parameter(description = "Filtra pela categoria, sem diferenciar maiúsculas de minúsculas")
-            @RequestParam(required = false) String categoria,
-            @ParameterObject @PageableDefault(size = 10, sort = "nome") Pageable pageable) {
-        return service.listar(categoria, pageable);
+            @RequestParam(name = "categoria", required = false) String categoria,
+            @PageableDefault(size = 10, sort = "nome") Pageable pageable) {
+
+        log.info("Recebida solicitação de listagem de produtos");
+
+        Page<ProdutoResponseDTO> produtos = service.listar(categoria, pageable);
+
+        log.info("Listagem realizada com sucesso. Total de produtos: {}",
+                produtos.getTotalElements());
+
+        return produtos;
     }
 }
