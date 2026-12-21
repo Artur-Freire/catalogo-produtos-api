@@ -14,4 +14,9 @@ public interface CatalogoProdutosApi {
     @ApiResponse(responseCode = "201", description = "Produto criado")
     @ApiResponse(responseCode = "400", description = "Dados inválidos")
     ResponseEntity<ProdutoResponseDTO> criar(ProdutoRequestDTO request);
+    @Operation(summary = "Busca um produto pelo id")
+    @ApiResponse(responseCode = "200", description = "Produto encontrado")
+    @ApiResponse(responseCode = "400", description = "Id inválido")
+    @ApiResponse(responseCode = "404", description = "Produto não encontrado")
+    ProdutoResponseDTO buscar(Long id);
 }
