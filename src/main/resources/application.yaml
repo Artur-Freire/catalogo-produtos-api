@@ -3,7 +3,9 @@ spring:
     url: jdbc:postgresql://localhost:5432/catalogo_produtos
     username: postgres
     password: admin
+
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
+    defer-datasource-initialization: true
