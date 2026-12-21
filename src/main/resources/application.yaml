@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/catalogo_produtos
-    username: postgres
-    password: admin
+    username: BANCO_DE_DADOS
+    password: SENHA
 
   jpa:
     hibernate:
